@@ -1,0 +1,111 @@
+---
+title: "The random 2¢ invoice from GitHub"
+date: "2026-11-30"
+published_at: 2026-11-30T00:35+00:00
+excerpt: |-
+  I at least know that zero plus zero makes zero.
+---
+
+import { CaptionedImage } from "@/components"
+
+import invoice_webp from "./invoice.webp"
+import lfs_webp from "./lfs-usage.webp"
+
+I recently received this email from GitHub:
+
+> Subject: \[GitHub\] Your credit card has expired
+>
+> Greetings, reupen
+>
+> We tried to bill your account, but it appears that your credit card has
+> expired.
+>
+> Update your card
+>
+> If you feel there’s been a mistake or have any questions, contact us.
+>
+> \[…\]
+>
+> You are receiving this email because the reupen account has an expired credit
+> card.
+
+I wasn’t expecting or wanting to be paying GitHub for anything, so such an email
+was unexpected. I had, in 2023, paid GitHub for some Git Large File Storage
+(LFS) data packs[^1], and so they did have an old card[^2] on file. After paying
+for a data pack for two months, I optimised my LFS usage, and GitHub also later
+increased the free allowances, so I hadn’t needed to pay for LFS usage since
+then.
+
+I use Git LFS in the
+[repo for my photography site](https://github.com/reupen/photos.reupen.uk/),
+because it has some large image files in it. And I had, this month, added a few
+new photos – so on seeing the email, I wondered if I’d managed to exceed the
+free allowance. (My other thought was whether my account had been hijacked and
+someone had run up a bill for Copilot usage.)
+
+I logged into my account and had a hunt around for details of what they were
+trying to charge me for. I found the relevant invoice – here’s the main part of
+it:
+
+<CaptionedImage
+  src={invoice_webp}
+  alt="The main part of the invoice, with a single line for a quantity of 0.02 of ‘GitHub LFS Usage’ at a cost of $0.02"
+  caption="It was a small invoice, at least"
+/>
+
+‘Ah, it is LFS usage’, was my immediate reaction. Seeing that, I very nearly
+went to update my card details.
+
+I wasn’t quite satisfied, though, and decided to investigate more first. It
+seemed somewhat absurd that GitHub were trying to charge $0.02 to my card (how
+much of that 2¢ would they actually receive?). And then I noticed that the
+charge related exclusively to October. I hadn’t done anything out of the
+ordinary in October, so that also made little sense.
+
+I went to look at the LFS usage report for October:
+
+<CaptionedImage
+  src={lfs_webp}
+  alt="A usage breakdown showing 1.45 GB LFS bandwidth usage and 506.32 GB-hr storage usage for October, both with a billed amount of $0."
+  caption="It would’ve been nice if the invoice used the same SKU names and breakdown"
+/>
+
+I was confused about what I was looking at. In any case, it clearly stated that
+the billed amount for October was $0. Perhaps some decimal places were missing?
+I requested a CSV report, and it also said the net usage was $0 (for the entire
+year so far). (That CSV report also had a `discount_amount` column, which made
+it clear that the incurred usage had all been discounted.)
+
+Wondering if the usage reports were bugged, I went to check what the actual free
+usage allowances are. GitHub’s documentation
+[states that GitHub Free comes with 10 GiB of LFS bandwidth (by which they mean data transfer out) and 10 GiB of LFS storage](https://docs.github.com/en/billing/concepts/product-billing/git-lfs#free-use-of-git-lfs).
+(Quite why they can’t use the correct terminology, or GiB and GB consistently, I
+don’t know.)
+
+I clearly hadn’t reached the 10 GiB bandwidth figure according to the usage
+report. But what about storage? To work that out, I needed to convert the 10 GiB
+figure to GiB-hours (assuming the GB in the usage report is actually GiB).
+October had 31 days, which equates to 744 hours. Multiplying that by 10 GiB
+gives a 7440 GiB-hour usage allowance. I was nowhere near that.
+
+And so, instead of updating my card details, I went to open a support ticket.
+The two levels of AI bots I went through both agreed that the invoice was
+incorrect, letting me (and in fact telling me to) create a ticket. I created
+that ticket on Thursday, and I haven’t had a response yet. (It has just been the
+weekend, so that seems fair.)
+
+But wait, there’s more! As it turns out, I had a $0 hard budget set for LFS
+usage. So, it should be impossible for me to incur charges for LFS, regardless
+of whatever my usage was. (My best guess is that the 2¢ is some rounding error
+in their billing system. But who knows.[^3])
+
+[^1]:
+    Data packs were how you paid for LFS back then –
+    [you now pay for your actual usage](https://docs.github.com/en/billing/concepts/product-billing/git-lfs#how-use-of-git-lfs-is-measured)
+    above the free allowances.
+
+[^2]:
+    Back then, I happened to use a card provided by a company called Curve,
+    which technically isn’t a credit card as GitHub state. But I digress.
+
+[^3]: I do know that dealing with my support ticket will cost them more than 2¢.
