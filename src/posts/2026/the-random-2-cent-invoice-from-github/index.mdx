@@ -2,6 +2,8 @@
 title: "The random 2¢ invoice from GitHub"
 date: "2026-11-30"
 published_at: 2026-11-30T00:35+00:00
+tags:
+  - github
 excerpt: |-
   I at least know that zero plus zero makes zero.
 ---
@@ -72,9 +74,9 @@ I went to look at the LFS usage report for October:
 
 I was confused about what I was looking at. In any case, it clearly stated that
 the billed amount for October was $0. Perhaps some decimal places were missing?
-I requested a CSV report, and it also said the net usage was $0 (for the entire
-year so far). (That CSV report also had a `discount_amount` column, which made
-it clear that the incurred usage had all been discounted.)
+I requested a CSV report, and it also said the net usage was $0 for October (and
+also the entire year so far). (That CSV report also had a `discount_amount`
+column, which made it clear that the incurred usage had all been discounted.)
 
 Wondering if the usage reports were bugged, I went to check what the actual free
 usage allowances are. GitHub’s documentation
@@ -94,10 +96,13 @@ incorrect, letting me (and in fact telling me to) create a ticket. I created
 that ticket on Thursday, and I haven’t had a response yet. (It has just been the
 weekend, so that seems fair.)
 
-But wait, there’s more! As it turns out, I had a $0 hard budget set for LFS
-usage. So, it should be impossible for me to incur charges for LFS, regardless
-of whatever my usage was. (My best guess is that the 2¢ is some rounding error
-in their billing system. But who knows.[^3])
+But wait, there’s more! As it turns out, my account has a $0 hard budget set for
+LFS usage. I haven’t fiddled with the budget settings recently, so I assume that
+limit was present in October too. (In which case, it should’ve been impossible
+for me to incur charges for LFS, regardless of whatever my usage was.)
+
+(My best guess is that the 2¢ is some rounding error in GitHub’s billing system.
+But who knows.[^3])
 
 [^1]:
     Data packs were how you paid for LFS back then –
