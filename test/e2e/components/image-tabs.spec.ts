@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import { COLOUR_SCHEMES } from "../constants.ts"
 
-test.describe("image grid", () => {
+test.describe("image tabs", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(
       "/2026/03/26/im-not-a-fan-of-how-direct2d-renders-windows-11-emojis/",
