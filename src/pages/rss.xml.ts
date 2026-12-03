@@ -33,7 +33,8 @@ export async function GET(context: APIContext) {
     site: context.site,
     stylesheet: "/rss.xsl",
     customData: `<language>en-gb</language>
-<atom:link href="${new URL("rss.xml", context.site)}" rel="self" type="application/rss+xml" />`,
+<atom:link href="${new URL("rss.xml", context.site)}" rel="self" type="application/rss+xml" />
+<atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>`,
     items: await Promise.all(
       (await getPosts()).slice(0, 50).map((post) =>
         (async () => ({

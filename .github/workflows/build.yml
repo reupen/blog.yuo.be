@@ -192,3 +192,17 @@ jobs:
           command: pages deploy dist/ --project-name=blog-yuo-be
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           packageManager: pnpm
+
+      - name: Sleep
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          sleep 5
+
+      - name: Notify WebSub hub
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          curl --fail-with-body -sS --max-time 30 --retry 3 \
+            https://pubsubhubbub.appspot.com \
+            --data-urlencode "hub.mode=publish" \
+            --data-urlencode "hub.url=https://blog.yuo.be/rss.xml"
