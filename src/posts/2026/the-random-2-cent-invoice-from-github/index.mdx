@@ -10,6 +10,8 @@ excerpt: |-
 
 import { CaptionedImage } from "@/components"
 
+import banner_webp from "./banner.webp"
+import github_actions_webp from "./github-actions.webp"
 import invoice_webp from "./invoice.webp"
 import lfs_webp from "./lfs-usage.webp"
 
@@ -103,6 +105,33 @@ for me to incur charges for LFS, regardless of whatever my usage was.)
 
 (My best guess is that the 2¢ is some rounding error in GitHub’s billing system.
 But who knows.[^3])
+
+## 10 December 2026 update
+
+It’s now been two weeks since I opened a support ticket about this. There hasn’t
+been a response in that time, and GitHub have continued to try to charge 2¢
+(that I don’t owe…) to an expired card.
+
+They’ve now made things more annoying by adding this banner on every page:
+
+<CaptionedImage
+  src={banner_webp}
+  alt="We are having a problem billing your account. Please update your payment method or call your payment provider for details on why the transaction failed.
+You can contact support with any questions."
+  caption="You can contact support. Just don’t expect any answers"
+/>
+
+Alas, it’s not something I can ignore as I can’t even use GitHub Actions in my
+public repos now:
+
+<CaptionedImage
+  src={github_actions_webp}
+  alt="Build site: The job was not started because your account is locked due to a billing issue."
+  caption="There is indeed an issue, GitHub"
+/>
+
+Sadly, that means I’ve been forced to add a new card and pay the $0.02. (I’ll at
+least ask for it back on the support ticket that GitHub aren’t replying to…)
 
 [^1]:
     Data packs were how you paid for LFS back then –
