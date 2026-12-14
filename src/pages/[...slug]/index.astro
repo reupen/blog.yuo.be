@@ -93,7 +93,8 @@ const readingTime = Math.max(
     width: CARD_IMAGE_WIDTH_PX,
     height: CARD_IMAGE_HEIGHT_PX,
   }}
-  ogPublishedTime={post.data.date}
+  ogModifiedTime={post.data.updatedAt}
+  ogPublishedTime={post.data.publishedAt ?? post.data.date}
   ogType="article"
   postReturnUrl={`${homePagePath}#${post.id}`}
   structuredData={{
@@ -103,7 +104,8 @@ const readingTime = Math.max(
     image:
       post.data.image &&
       new URL(post.data.image.src.src, Astro.site).toString(),
-    datePublished: post.data.date.toISOString(),
+    datePublished: (post.data.publishedAt ?? post.data.date).toISOString(),
+    dateModified: post.data.updatedAt?.toISOString(),
     author: [
       {
         "@type": "Person",

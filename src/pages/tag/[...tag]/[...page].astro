@@ -68,6 +68,17 @@ const years = Map.groupBy(page.data, (post) =>
                   {format(post.data.date, "d MMMM yyyy", {
                     in: londonTz,
                   })}
+                  {post.data.updatedAt && (
+                    <>
+                      <span>•</span>
+                      <span>
+                        Updated{" "}
+                        {format(post.data.updatedAt, "d MMMM yyyy", {
+                          in: londonTz,
+                        })}
+                      </span>
+                    </>
+                  )}{" "}
                 </p>
               </li>
             ))}
@@ -85,7 +96,7 @@ const years = Map.groupBy(page.data, (post) =>
 
 <style>
   h2 {
-    margin-bottom: 1rem;
+    margin-bottom: 0.8rem;
     font-size: 30px;
   }
 
@@ -97,7 +108,7 @@ const years = Map.groupBy(page.data, (post) =>
   li {
     padding-left: 0;
     margin-bottom: 1.35rem;
-    line-height: 1.45;
+    line-height: 1.5;
     font-family: var(--sans-serif-font-family);
 
     a {
@@ -110,8 +121,10 @@ const years = Map.groupBy(page.data, (post) =>
     }
 
     .post-date {
+      display: flex;
+      column-gap: 0.25rem;
       font-size: 13px;
-      margin-top: 0.25rem;
+      margin-top: 0.3rem;
       line-height: 1.6;
       text-transform: uppercase;
       color: var(--text-colour-very-muted);
@@ -120,7 +133,7 @@ const years = Map.groupBy(page.data, (post) =>
 
     .post-excerpt {
       font-size: 17px;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
       margin-bottom: 0.1rem;
       line-height: 1.6;
     }

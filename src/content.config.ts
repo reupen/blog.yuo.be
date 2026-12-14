@@ -46,6 +46,7 @@ const posts = defineCollection({
         original_id: z.string().optional(),
         tags: z.array(z.string()).optional().default([]),
         title: z.string(),
+        updated_at: z.coerce.date().optional(),
         width: z.enum(["wide-1", "wide-2", "wide-3", "wide-4"]).optional(),
       })
       .transform(
@@ -58,6 +59,7 @@ const posts = defineCollection({
           is_imported: _,
           published_at: publishedAt,
           original_id: originalId,
+          updated_at: updatedAt,
           ...data
         }) => ({
           ...data,
@@ -67,6 +69,7 @@ const posts = defineCollection({
           isDraft,
           publishedAt,
           originalId,
+          updatedAt,
           excerpt:
             isAutoExcerpt && excerpt.length > 220
               ? excerpt.substring(0, excerpt.lastIndexOf(" ", 160)) + "…"

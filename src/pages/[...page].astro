@@ -85,7 +85,25 @@ const featuredPosts = page.currentPage === 1 ? await getFeaturedPosts() : []
               {posts.map((post) => (
                 <li id={post.id}>
                   <a href={`/${post.id}/`}>{post.data.title}</a>
-                  <p>{post.data.excerpt}</p>
+                  <p class="post-excerpt">{post.data.excerpt}</p>
+                  <p class="post-date">
+                    <span>
+                      {format(post.data.date, "d MMMM yyyy", {
+                        in: londonTz,
+                      })}
+                    </span>
+                    {post.data.updatedAt && (
+                      <>
+                        <span>•</span>
+                        <span>
+                          Updated{" "}
+                          {format(post.data.updatedAt, "d MMMM yyyy", {
+                            in: londonTz,
+                          })}
+                        </span>
+                      </>
+                    )}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -111,7 +129,7 @@ const featuredPosts = page.currentPage === 1 ? await getFeaturedPosts() : []
   }
 
   h2 {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.8rem;
     font-size: 30px;
   }
 
@@ -135,10 +153,22 @@ const featuredPosts = page.currentPage === 1 ? await getFeaturedPosts() : []
       }
     }
 
-    p {
+    .post-date {
+      display: flex;
+      column-gap: 0.25rem;
+      font-size: 13px;
+      margin-top: 0.3rem;
+      line-height: 1.6;
+      text-transform: uppercase;
+      color: var(--text-colour-very-muted);
+      font-weight: 375;
+    }
+
+    .post-excerpt {
       font-size: 17px;
       margin-top: 0.1rem;
-      line-height: 1.7;
+      margin-bottom: 0.1rem;
+      line-height: 1.6;
     }
   }
 

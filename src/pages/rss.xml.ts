@@ -1,6 +1,6 @@
 import mdxRenderer from "@astrojs/mdx/server.js"
 import preactRenderer from "@astrojs/preact/server.js"
-import rss from "@astrojs/rss"
+import rss, { type RSSFeedItem } from "@astrojs/rss"
 import type { APIContext } from "astro"
 import { experimental_AstroContainer } from "astro/container"
 import { render } from "astro:content"
@@ -37,7 +37,7 @@ export async function GET(context: APIContext) {
 <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>`,
     items: await Promise.all(
       (await getPosts()).slice(0, 50).map((post) =>
-        (async () => ({
+        (async (): Promise<RSSFeedItem> => ({
           title: post.data.title,
           pubDate: post.data.publishedAt ?? post.data.date,
           description: post.data.excerpt,

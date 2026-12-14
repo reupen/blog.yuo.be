@@ -15,6 +15,7 @@ export interface Props {
     width: number
     height: number
   }
+  ogModifiedTime?: Date
   ogPublishedTime?: Date
   ogType?: string
   postReturnUrl?: string
@@ -31,6 +32,7 @@ const {
   image,
   width: bodyWidthClass,
   postReturnUrl,
+  ogModifiedTime,
   ogPublishedTime,
   structuredData,
   title,
@@ -63,6 +65,12 @@ const computedTitle =
     <meta property="og:site_name" content={siteTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:type" content={ogType} />
+    {ogModifiedTime && (
+      <meta
+        property="article:modified_time"
+        content={ogModifiedTime.toISOString()}
+      />
+    )}
     {ogPublishedTime && (
       <meta
         property="article:published_time"
