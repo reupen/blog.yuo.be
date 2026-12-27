@@ -7,6 +7,9 @@ catalog:
   react: npm:@preact/compat@^18.3.2
   react-dom: npm:@preact/compat@^18.3.2
 
+minimumReleaseAgeExclude:
+  - "@yeskunall/astro-umami@0.0.11"
+
 overrides:
   sharp: "catalog:"
   react: "catalog:"
