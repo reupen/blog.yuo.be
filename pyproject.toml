@@ -7,7 +7,7 @@ dependencies = [
     "brotli>=1.2.1",
     "fonttools>=4.69.1",
     "httpx>=0.29.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.8",
 ]
 
 [tool.ruff.lint]
